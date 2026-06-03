@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Request History</title>
+
+<style>
+
+body{
+    background:#f4f6f9;
+    font-family:Arial;
+}
+
+.navbar{
+    background:#232f3e;
+    color:white;
+    padding:20px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.menu{
+    display:flex;
+    gap:30px;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px lightgray;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#0073bb;
+    color:white;
+    padding:12px;
+}
+
+td{
+    border:1px solid #ddd;
+    padding:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h1>☁ CloudForge</h1>
+
+<div class="menu">
+<a href="/">Dashboard</a>
+<a href="/request">Request</a>
+<a href="/history">History</a>
+<a href="/inventory">Inventory</a>
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Request History</h2>
+
+<br>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Project</th>
+<th>Resource</th>
+<th>Environment</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+
+{% for row in requests_data %}
+
+<tr>
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+<td>{{ row[3] }}</td>
+<td>{{ row[4] }}</td>
+<td>{{ row[5] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

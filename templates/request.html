@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>New Request - CloudForge</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .navbar{
+            background:#232f3e;
+            color:white;
+            padding:20px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .menu{
+            display:flex;
+            gap:30px;
+        }
+
+        .menu a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .container{
+            width:70%;
+            margin:40px auto;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px lightgray;
+        }
+
+        h2{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-top:15px;
+            margin-bottom:5px;
+            font-size:18px;
+        }
+
+        input,select{
+            width:100%;
+            padding:12px;
+            font-size:16px;
+        }
+
+        button{
+            margin-top:20px;
+            background:#0073bb;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#005f99;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h1>☁ CloudForge</h1>
+
+    <div class="menu">
+        <a href="/">Dashboard</a>
+        <a href="/request">Request</a>
+        <a href="/history">History</a>
+        <a href="/inventory">Inventory</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>New Infrastructure Request</h2>
+
+        <form method="POST">
+
+            <label>Project Name</label>
+
+            <input
+                type="text"
+                name="project_name"
+                placeholder="Enter Project Name"
+                required
+            >
+
+            <label>Resource Type</label>
+
+            <select name="resource_type" required>
+
+                <option value="" selected disabled>
+                    Select Resource Type
+                </option>
+
+                <option>EC2</option>
+                <option>S3</option>
+                <option>VPC</option>
+                <option>CloudFormation Stack</option>
+                <option>CloudWatch</option>
+                <option>Auto Scaling</option>
+                <option>Load Balancer</option>
+                <option>RDS</option>
+                <option>Lambda</option>
+                <option>IAM Role</option>
+                <option>Security Group</option>
+
+            </select>
+
+            <label>Environment</label>
+
+            <select name="environment" required>
+
+                <option value="" selected disabled>
+                    Select Environment
+                </option>
+
+                <option>Development</option>
+                <option>Testing</option>
+                <option>Production</option>
+
+            </select>
+
+            <button type="submit">
+                Submit Request
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

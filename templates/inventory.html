@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS Resource Inventory</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .navbar{
+            background:#232f3e;
+            color:white;
+            padding:20px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .menu{
+            display:flex;
+            gap:30px;
+        }
+
+        .menu a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            font-size:18px;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            margin-top:30px;
+        }
+
+        .title{
+            margin-bottom:20px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px lightgray;
+            text-align:center;
+        }
+
+        .card h2{
+            color:#0073bb;
+            margin-bottom:10px;
+        }
+
+        .status{
+            font-weight:bold;
+            color:green;
+        }
+
+        .table-card{
+            margin-top:30px;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px lightgray;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:15px;
+        }
+
+        th{
+            background:#0073bb;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            border:1px solid #ddd;
+            padding:12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h1>☁ CloudForge</h1>
+
+    <div class="menu">
+        <a href="/">Dashboard</a>
+        <a href="/request">Request</a>
+        <a href="/history">History</a>
+        <a href="/inventory">Inventory</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h1 class="title">AWS Resource Inventory</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>EC2</h2>
+            <p class="status">🟢 Running</p>
+        </div>
+
+        <div class="card">
+            <h2>S3 Bucket</h2>
+            <p class="status">🟢 Active</p>
+        </div>
+
+        <div class="card">
+            <h2>VPC</h2>
+            <p class="status">🟢 Available</p>
+        </div>
+
+        <div class="card">
+            <h2>Security Group</h2>
+            <p class="status">🟢 Configured</p>
+        </div>
+
+        <div class="card">
+            <h2>CloudFormation</h2>
+            <p class="status">🟢 CREATE_COMPLETE</p>
+        </div>
+
+        <div class="card">
+            <h2>CloudWatch</h2>
+            <p class="status">🟢 Monitoring</p>
+        </div>
+
+        <div class="card">
+            <h2>Auto Scaling</h2>
+            <p class="status">🟢 Enabled</p>
+        </div>
+
+        <div class="card">
+            <h2>Load Balancer</h2>
+            <p class="status">🟢 Active</p>
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <h2>Infrastructure Summary</h2>
+
+        <table>
+
+            <tr>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Purpose</th>
+            </tr>
+
+            <tr>
+                <td>EC2</td>
+                <td>Running</td>
+                <td>Application Hosting</td>
+            </tr>
+
+            <tr>
+                <td>S3</td>
+                <td>Active</td>
+                <td>Object Storage</td>
+            </tr>
+
+            <tr>
+                <td>VPC</td>
+                <td>Available</td>
+                <td>Network Isolation</td>
+            </tr>
+
+            <tr>
+                <td>Security Group</td>
+                <td>Configured</td>
+                <td>Firewall Rules</td>
+            </tr>
+
+            <tr>
+                <td>CloudFormation</td>
+                <td>CREATE_COMPLETE</td>
+                <td>Infrastructure Automation</td>
+            </tr>
+
+            <tr>
+                <td>CloudWatch</td>
+                <td>Monitoring</td>
+                <td>Performance Monitoring</td>
+            </tr>
+
+            <tr>
+                <td>Auto Scaling</td>
+                <td>Enabled</td>
+                <td>Automatic Scaling</td>
+            </tr>
+
+            <tr>
+                <td>Load Balancer</td>
+                <td>Active</td>
+                <td>Traffic Distribution</td>
+            </tr>
+
+            <tr>
+                <td>RDS</td>
+                <td>Available</td>
+                <td>Manage Database</td>
+            </tr>
+
+            <tr>
+                <td>Lambda</td>
+                <td>Ready</td>
+                <td>Serverless Computing</td>
+            </tr>
+
+            <tr>
+                <td>IAM Role</td>
+                <td>Configured</td>
+                <td>Access Management</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
