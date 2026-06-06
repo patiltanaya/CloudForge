@@ -1,170 +1,249 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>AWS Resource Inventory</title>
+<title>Resource Inventory - CloudForge</title>
 
-    <style>
+<style>
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial,sans-serif;
-        }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
 
-        body{
-            background:#f4f6f9;
-        }
+body{
+    background:#f1f5f9;
+}
 
-        .navbar{
-            background:#232f3e;
-            color:white;
-            padding:20px 30px;
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-        }
+.navbar{
+    background:linear-gradient(90deg,#0f172a,#1e3a8a);
+    color:white;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 20px rgba(0,0,0,0.15);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
 
-        .menu{
-            display:flex;
-            gap:30px;
-        }
+.navbar h1{
+    margin:0;
+}
 
-        .menu a{
-            color:white;
-            text-decoration:none;
-            font-weight:bold;
-            font-size:18px;
-        }
+.menu{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
 
-        .container{
-            width:90%;
-            margin:auto;
-            margin-top:30px;
-        }
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size:18px;
+    padding:12px 18px;
+    border-radius:10px;
+    transition:0.3s;
+}
 
-        .title{
-            margin-bottom:20px;
-        }
+.menu a:hover{
+    background:rgba(255,255,255,0.08);
+}
 
-        .cards{
-            display:grid;
-            grid-template-columns:repeat(4,1fr);
-            gap:20px;
-        }
+.active{
+    background:rgba(255,255,255,0.12);
+    border-radius:10px;
+}
+.user-badge{
+    background:white;
+    color:#1e3a8a;
+    padding:10px 15px;
+    border-radius:20px;
+    font-weight:bold;
+}
 
-        .card{
-            background:white;
-            padding:25px;
-            border-radius:10px;
-            box-shadow:0px 0px 10px lightgray;
-            text-align:center;
-        }
+.container{
+    width:90%;
+    margin:30px auto;
+}
 
-        .card h2{
-            color:#0073bb;
-            margin-bottom:10px;
-        }
+.page-title{
+    font-size:30px;
+    font-weight:700;
+    color:#1e293b;
+    margin-bottom:25px;
+    margin-left:20px;
+}
 
-        .status{
-            font-weight:bold;
-            color:green;
-        }
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
 
-        .table-card{
-            margin-top:30px;
-            background:white;
-            padding:25px;
-            border-radius:10px;
-            box-shadow:0px 0px 10px lightgray;
-        }
+.card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+    text-align:left;
+}
 
-        table{
-            width:100%;
-            border-collapse:collapse;
-            margin-top:15px;
-        }
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
 
-        th{
-            background:#0073bb;
-            color:white;
-            padding:12px;
-        }
+.card h2{
+    color:#2563eb;
+    font-size:26px;
+    margin-bottom:10px;
+}
 
-        td{
-            border:1px solid #ddd;
-            padding:12px;
-        }
+.card p{
+    color:#166534;
+    font-weight:600;
+}
 
-    </style>
+.table-card{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.table-title{
+    font-size:28px;
+    font-weight:700;
+    color:#1e293b;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+    padding:16px;
+    text-align:left;
+}
+
+td{
+    padding:16px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+tr:hover{
+    background:#f8fafc;
+}
+
+.badge{
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.green{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.blue{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.orange{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+</style>
 </head>
 
 <body>
 
 <div class="navbar">
 
-    <h1>☁ CloudForge</h1>
+    <h1>CloudForge</h1>
 
     <div class="menu">
         <a href="/">Dashboard</a>
         <a href="/request">Request</a>
         <a href="/history">History</a>
-        <a href="/inventory">Inventory</a>
+        <a href="/inventory" class="active">Inventory</a>
+
+        <span class="user-badge">
+    Admin
+</span>
     </div>
 
 </div>
 
 <div class="container">
 
-    <h1 class="title">AWS Resource Inventory</h1>
+    <div class="page-title">
+        Resource Inventory
+    </div>
 
     <div class="cards">
 
         <div class="card">
             <h2>EC2</h2>
-            <p class="status">🟢 Running</p>
+            <p>Running</p>
         </div>
 
         <div class="card">
-            <h2>S3 Bucket</h2>
-            <p class="status">🟢 Active</p>
+            <h2>S3</h2>
+            <p>Active</p>
         </div>
 
         <div class="card">
             <h2>VPC</h2>
-            <p class="status">🟢 Available</p>
+            <p>Available</p>
         </div>
 
         <div class="card">
             <h2>Security Group</h2>
-            <p class="status">🟢 Configured</p>
-        </div>
-
-        <div class="card">
-            <h2>CloudFormation</h2>
-            <p class="status">🟢 CREATE_COMPLETE</p>
+            <p>Configured</p>
         </div>
 
         <div class="card">
             <h2>CloudWatch</h2>
-            <p class="status">🟢 Monitoring</p>
+            <p>Monitoring</p>
         </div>
 
         <div class="card">
             <h2>Auto Scaling</h2>
-            <p class="status">🟢 Enabled</p>
+            <p>Enabled</p>
         </div>
 
         <div class="card">
             <h2>Load Balancer</h2>
-            <p class="status">🟢 Active</p>
+            <p>Active</p>
+        </div>
+
+        <div class="card">
+            <h2>RDS</h2>
+            <p>Available</p>
         </div>
 
     </div>
 
     <div class="table-card">
 
-        <h2>Infrastructure Summary</h2>
+        <div class="table-title">
+            Infrastructure Summary
+        </div>
 
         <table>
 
@@ -176,67 +255,67 @@
 
             <tr>
                 <td>EC2</td>
-                <td>Running</td>
+                <td><span class="badge green">Running</span></td>
                 <td>Application Hosting</td>
             </tr>
 
             <tr>
                 <td>S3</td>
-                <td>Active</td>
+                <td><span class="badge green">Active</span></td>
                 <td>Object Storage</td>
             </tr>
 
             <tr>
                 <td>VPC</td>
-                <td>Available</td>
+                <td><span class="badge blue">Available</span></td>
                 <td>Network Isolation</td>
             </tr>
 
             <tr>
                 <td>Security Group</td>
-                <td>Configured</td>
+                <td><span class="badge green">Configured</span></td>
                 <td>Firewall Rules</td>
             </tr>
 
             <tr>
                 <td>CloudFormation</td>
-                <td>CREATE_COMPLETE</td>
+                <td><span class="badge green">CREATE_COMPLETE</span></td>
                 <td>Infrastructure Automation</td>
             </tr>
 
             <tr>
                 <td>CloudWatch</td>
-                <td>Monitoring</td>
+                <td><span class="badge green">Monitoring</span></td>
                 <td>Performance Monitoring</td>
             </tr>
 
             <tr>
                 <td>Auto Scaling</td>
-                <td>Enabled</td>
+                <td><span class="badge green">Enabled</span></td>
                 <td>Automatic Scaling</td>
             </tr>
 
             <tr>
                 <td>Load Balancer</td>
-                <td>Active</td>
+                <td><span class="badge green">Active</span></td>
                 <td>Traffic Distribution</td>
             </tr>
 
             <tr>
                 <td>RDS</td>
-                <td>Available</td>
-                <td>Manage Database</td>
+                <td><span class="badge blue">Available</span></td>
+                <td>Managed Database</td>
             </tr>
 
             <tr>
                 <td>Lambda</td>
-                <td>Ready</td>
+                <td><span class="badge orange">Ready</span></td>
                 <td>Serverless Computing</td>
             </tr>
 
             <tr>
                 <td>IAM Role</td>
-                <td>Configured</td>
+                <td><span class="badge green">Configured</span></td>
                 <td>Access Management</td>
             </tr>
 

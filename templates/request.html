@@ -2,7 +2,8 @@
 <html>
 
 <head>
-    <title>New Request - CloudForge</title>
+
+    <title>CloudForge - New Request</title>
 
     <style>
 
@@ -14,74 +15,174 @@
         }
 
         body{
-            background:#f4f6f9;
+            background:#f1f5f9;
         }
 
+        /* NAVBAR */
+
         .navbar{
-            background:#232f3e;
+            background:linear-gradient(90deg,#0f172a,#1e3a8a);
             color:white;
-            padding:20px 30px;
+            padding:18px 40px;
+
             display:flex;
             justify-content:space-between;
             align-items:center;
+
+            box-shadow:0 4px 20px rgba(0,0,0,0.15);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .navbar h1{
+            margin:0;
         }
 
         .menu{
             display:flex;
             gap:30px;
+            align-items:center;
         }
 
         .menu a{
             color:white;
             text-decoration:none;
+            font-weight:600;
+            font-size:18px;
+            padding:12px 18px;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+            background:rgba(255,255,255,0.08);
+        }
+
+        .active{
+            background:rgba(255,255,255,0.12);
+            color:white !important;
+            border-radius:10px;
+        }
+
+        .user-badge{
+            background:white;
+            color:#1e3a8a;
+            padding:10px 15px;
+            border-radius:20px;
             font-weight:bold;
         }
 
+        /* PAGE */
+
         .container{
-            width:70%;
-            margin:40px auto;
+            width:90%;
+            margin:30px auto;
         }
 
-        .card{
+        .page-title{
+            font-size:30px;
+            font-weight:700;
+            color:#1e293b;
+            margin-bottom:25px;
+            margin-left:20px;
+        }
+
+        .main-layout{
+            display:flex;
+            gap:25px;
+        }
+
+        /* FORM CARD */
+
+        .form-card{
+            flex:2;
             background:white;
             padding:30px;
-            border-radius:10px;
-            box-shadow:0 0 10px lightgray;
+            border-radius:18px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
         }
 
-        h2{
-            margin-bottom:20px;
+        .form-card h2{
+            margin-bottom:25px;
+            color:#1e293b;
         }
 
         label{
             display:block;
-            margin-top:15px;
-            margin-bottom:5px;
-            font-size:18px;
+            margin-top:18px;
+            margin-bottom:8px;
+            font-weight:600;
+            color:#334155;
         }
 
-        input,select{
+        input,
+        select,
+        textarea{
             width:100%;
-            padding:12px;
-            font-size:16px;
+            padding:14px;
+            border:1px solid #dbe2ea;
+            border-radius:10px;
+            font-size:15px;
+            outline:none;
         }
 
-        button{
-            margin-top:20px;
-            background:#0073bb;
+        input:focus,
+        select:focus,
+        textarea:focus{
+            border-color:#2563eb;
+        }
+
+        textarea{
+            resize:none;
+            height:120px;
+        }
+
+        .submit-btn{
+            margin-top:25px;
+            background:#2563eb;
             color:white;
             border:none;
-            padding:12px 20px;
-            border-radius:5px;
-            cursor:pointer;
+            padding:14px 22px;
+            border-radius:10px;
             font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
         }
 
-        button:hover{
-            background:#005f99;
+        .submit-btn:hover{
+            background:#1d4ed8;
         }
 
-    </style>
+        /* SIDEBAR */
+
+        .side-panel{
+            flex:1;
+        }
+
+        .info-card{
+            background:white;
+            padding:25px;
+            border-radius:18px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom:20px;
+        }
+
+        .info-card h3{
+            margin-bottom:15px;
+            color:#1e293b;
+        }
+
+        .info-card ul{
+            padding-left:20px;
+        }
+
+        .info-card li{
+            margin-bottom:10px;
+            color:#475569;
+        }
+
+            </style>
 
 </head>
 
@@ -92,72 +193,157 @@
     <h1>☁ CloudForge</h1>
 
     <div class="menu">
+
         <a href="/">Dashboard</a>
-        <a href="/request">Request</a>
+
+        <a href="/request" class="active">
+            Request
+        </a>
+
         <a href="/history">History</a>
+
         <a href="/inventory">Inventory</a>
+
+        <span class="user-badge">
+            👤 Admin
+        </span>
+
     </div>
 
 </div>
 
 <div class="container">
 
-    <div class="card">
+    <div class="page-title">
+           Cloud Resource Request
+    </div>
 
-        <h2>New Infrastructure Request</h2>
+    <div class="main-layout">
 
-        <form method="POST">
+        <div class="form-card">
 
-            <label>Project Name</label>
+            <h2>Create Cloud Resource Request</h2>
 
-            <input
-                type="text"
-                name="project_name"
-                placeholder="Enter Project Name"
-                required
-            >
+            <form method="POST">
 
-            <label>Resource Type</label>
+                <label>User Name</label>
 
-            <select name="resource_type" required>
+<input
+    type="text"
+    name="user_name"
+    placeholder="Enter Your Name"
+    required
+>
 
-                <option value="" selected disabled>
-                    Select Resource Type
-                </option>
+<label>Email Address</label>
 
-                <option>EC2</option>
-                <option>S3</option>
-                <option>VPC</option>
-                <option>CloudFormation Stack</option>
-                <option>CloudWatch</option>
-                <option>Auto Scaling</option>
-                <option>Load Balancer</option>
-                <option>RDS</option>
-                <option>Lambda</option>
-                <option>IAM Role</option>
-                <option>Security Group</option>
+<input
+    type="email"
+    name="email"
+    placeholder="Enter Your Email"
+    required
+>
 
-            </select>
+                <label>Project Name</label>
 
-            <label>Environment</label>
+                <input
+                    type="text"
+                    name="project_name"
+                    placeholder="Enter Project Name"
+                    required
+                >
 
-            <select name="environment" required>
+                <label>Resource Type</label>
 
-                <option value="" selected disabled>
-                    Select Environment
-                </option>
+                <select
+                    name="resource_type"
+                    required
+                >
 
-                <option>Development</option>
-                <option>Testing</option>
-                <option>Production</option>
+                    <option value="" selected disabled>
+                        Select Resource Type
+                    </option>
 
-            </select>
+                    <option>EC2</option>
+                    <option>S3</option>
+                    <option>VPC</option>
+                    <option>CloudFormation Stack</option>
+                    <option>CloudWatch</option>
+                    <option>Auto Scaling</option>
+                    <option>Load Balancer</option>
+                    <option>RDS</option>
+                    <option>Lambda</option>
+                    <option>IAM Role</option>
+                    <option>Security Group</option>
 
-            <button type="submit">
-                Submit Request
-            </button>
+                </select>
 
-        </form>
+                <label>Environment</label>
+
+                <select
+                    name="environment"
+                    required
+                >
+
+                    <option value="" selected disabled>
+                        Select Environment
+                    </option>
+
+                    <option>Development</option>
+                    <option>Testing</option>
+                    <option>Production</option>
+
+                </select>
+
+                <label>Description</label>
+
+                <textarea
+                    name="description"
+                    placeholder="Enter request details..."
+                ></textarea>
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Submit Request
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="side-panel">
+
+            <div class="info-card">
+
+                <h3>📋 Request Guidelines</h3>
+
+                <ul>
+                    <li>Provide a clear project name.</li>
+                    <li>Select the correct AWS resource.</li>
+                    <li>Choose the appropriate environment.</li>
+                    <li>Add request details for approval.</li>
+                </ul>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>☁ Supported Resources</h3>
+
+                <ul>
+                    <li>EC2 Instances</li>
+                    <li>S3 Buckets</li>
+                    <li>RDS Databases</li>
+                    <li>Lambda Functions</li>
+                    <li>Load Balancers</li>
+                    <li>Security Groups</li>
+                </ul>
+
+            </div>
+
+        </div>
 
     </div>
 
